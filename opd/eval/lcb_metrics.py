@@ -1,0 +1,129 @@
+# Derived from LiveCodeBench; see third_party/LICENSE-LiveCodeBench.
+import os
+import sys
+sys.set_int_max_str_digits(50000)
+os.environ['TOKENIZERS_PARALLELISM'] = 'false'
+import json
+import multiprocessing
+from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor, as_completed
+import numpy as np
+from tqdm import tqdm
+from verl.utils.reward_score.livecodebench.lcb_runner.evaluation.testing_util import run_test
+from verl.utils.reward_score.livecodebench.lcb_runner.evaluation.pass_k_utils import compute_metrics_from_results
+
+def _temp_run(sample, generation, debug, result, metadata_list, timeout):
+    (res, metadata) = run_test(sample, test=generation, debug=debug, timeout=timeout)
+    result.append(res)
+    metadata_list.append(metadata)
+
+def _global_timeout_seconds(sample, timeout):
+    return (timeout + 1) * len(json.loads(sample['input_output'])['inputs']) + 5
+
+
+def check_correctness(sample, generation, timeout, debug=False):
+    """Run the fixed execution scorer with its upstream per-problem timeout."""
+    manager = multiprocessing.Manager()
+    result = manager.list()
+    metadata_list = manager.list()
+    p = multiprocessing.Process(target=_temp_run, args=(sample, generation, debug, result, metadata_list, timeout))
+    p.start()
+    p.join(_global_timeout_seconds(sample, timeout))
+    if p.is_alive():
+        p.kill()
+    p.join(1)
+    if not result:
+        in_outs = json.loads(sample['input_output'])
+        result.append([-1 for i in range(len(in_outs['inputs']))])
+        metadata_list.append({})
+        if debug:
+            print('Process failed')
+    return (result[0], metadata_list[0])
+
+def evaluate_generations_by_problem(args):
+    problem_generations: list[str] = args[0]
+    sample = args[1]
+    debug: bool = args[2]
+    timeout: int = args[3]
+    res = []
+    metadata = []
+    for (o_idx, o) in enumerate(problem_generations):
+        curr_res = [-2]
+        try:
+            (curr_res, curr_metadata) = check_correctness(sample, o, timeout=timeout, debug=debug)
+            if debug:
+                print(f'\nSuccessful compilation of task {o_idx}!')
+            fixed = []
+            for e in curr_res:
+                if isinstance(e, np.ndarray):
+                    e = e.item(0)
+                if isinstance(e, np.bool_):
+                    e = bool(e)
+                fixed.append(e)
+            curr_res = fixed
+            if not np.all(curr_res):
+                if debug:
+                    print(f'Results were not True for all test cases curr_res={curr_res!r}\n')
+        except Exception as e:
+            if debug:
+                print(f'Compilation failed, test framework exception = {repr(e)}{e}\n')
+            curr_metadata = {'error': repr(e), 'error_code': -5, 'error_message': 'TestRunnerError'}
+        finally:
+            assert isinstance(curr_res, list), curr_res
+            assert isinstance(curr_metadata, dict), curr_metadata
+            res.append(curr_res)
+            metadata.append(curr_metadata)
+    if debug:
+        for (i, r) in enumerate(problem_generations):
+            print('Sample\n')
+            print(r)
+            print('\n')
+            print('Result\n')
+            print(res[i])
+            print('*' * 30 + '\n\n')
+    return (res, metadata)
+
+def evaluate_generations(samples_list: list, generations_list: list[list[str]], debug: bool=False, num_process_evaluate: int=16, timeout=6):
+    """Execute every generation and preserve per-test outcomes and metadata."""
+    inputs = [[(generations_list[index], samples_list[index], debug, timeout), index] for index in range(len(generations_list))]
+    with tqdm(total=len(inputs)) as pbar:
+        with ProcessPoolExecutor(max_workers=1 if debug else num_process_evaluate) as executor:
+            futures = {executor.submit(evaluate_generations_by_problem, arg): index for (arg, index) in inputs}
+            results = {}
+            metadata = {}
+            for future in as_completed(futures):
+                index = futures[future]
+                (results[index], metadata[index]) = future.result()
+                pbar.update(1)
+    assert len(results) == len(inputs), f'results = {len(results)} inputs = {len(inputs)} results={results!r}'
+    return (results, metadata)
+
+def codegen_metrics(samples_list, generations_list, k_list=(1,), num_process_evaluate=16, timeout=6, debug=False):
+    samples_linear = []
+    generations_linear = []
+    remap_index = []
+    results = defaultdict(list)
+    metadatas = defaultdict(list)
+    for (idx, (sample, generation_list)) in enumerate(zip(samples_list, generations_list)):
+        assert isinstance(generation_list, list), generations_list[0]
+        for generation in generation_list:
+            assert isinstance(generation, str), generations_list[0]
+            samples_linear.append(sample)
+            generations_linear.append([generation])
+            remap_index.append(idx)
+    (results_linear, metadatas_linear) = evaluate_generations(samples_linear, generations_linear, debug=debug, num_process_evaluate=num_process_evaluate, timeout=timeout)
+    for (idx, sub_results) in sorted(results_linear.items(), key=lambda x: x[0]):
+        results[remap_index[idx]].append(sub_results[0])
+    for (idx, sub_metadatas) in sorted(metadatas_linear.items(), key=lambda x: x[0]):
+        metadatas[remap_index[idx]].append(sub_metadatas[0])
+    metrics = compute_metrics_from_results(results, k_list=k_list)
+    final_metadata = []
+    for key in sorted(list(metadatas.keys())):
+        final_metadata.append(metadatas[key])
+    for i in range(len(final_metadata)):
+        if type(final_metadata[i]) is not list:
+            final_metadata[i] = [json.dumps(final_metadata[i])]
+        else:
+            final_metadata[i] = [json.dumps(x) for x in final_metadata[i]]
+        assert len(final_metadata[i]) == len(generations_list[0]), f'len(final_metadata[i])={len(final_metadata[i])!r}'
+    return [metrics, results, final_metadata]

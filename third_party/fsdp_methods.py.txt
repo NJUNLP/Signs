@@ -1,0 +1,168 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2024 Bytedance Ltd. and/or its affiliates.
+# Copyright 2022 The HuggingFace Team. All rights reserved.
+# Copyright 2023-2024 SGLang Team.
+# Copyright 2025 ModelBest Inc. and/or its affiliates.
+# OPD log-probability and Student-Top-K worker compatibility methods.
+@register(dispatch_mode=make_nd_compute_dataproto_dispatch_fn(mesh_name='rollout'))
+@DistProfiler.annotate(color='red', role='rollout_generate')
+def generate_sequences(self, prompts: DataProto):
+    assert self._is_rollout
+    prompts = prompts.to(get_device_id())
+    is_validation = bool(prompts.meta_info.get('validate', False))
+    meta_info = {'eos_token_id': self.generation_config.eos_token_id if self.generation_config is not None and self.generation_config.eos_token_id is not None else self.tokenizer.eos_token_id, 'pad_token_id': self.generation_config.pad_token_id if self.generation_config is not None and self.generation_config.pad_token_id is not None else self.tokenizer.pad_token_id}
+    prompts.meta_info.update(meta_info)
+    timing_generate = {}
+    if self._is_actor:
+        loop = get_event_loop()
+        loop.run_until_complete(self.rollout_mode())
+        log_gpu_memory_usage('After switch to rollout mode', logger=logger)
+    with simple_timer('generate_sequences', timing_generate):
+        output = self.rollout.generate_sequences(prompts=prompts)
+    if self._is_actor:
+        loop.run_until_complete(self.trainer_mode())
+        log_gpu_memory_usage('After switch to trainer mode', logger=logger)
+    if is_validation:
+        timing_generate = {}
+    else:
+        timing_generate_topk_ratio, timing_generate_min, timing_generate_max = topk_reduce_ratio_min_max(timing_generate['generate_sequences'])
+        timing_generate = reduce_timing(timing_generate)
+        timing_generate.update({'generation_timing/max': timing_generate_max, 'generation_timing/min': timing_generate_min, 'generation_timing/topk_ratio': timing_generate_topk_ratio})
+    output.meta_info['timing'] = timing_generate
+    output = output.to('cpu')
+    get_torch_device().empty_cache()
+    return output
+
+@register(dispatch_mode=make_nd_compute_dataproto_dispatch_fn(mesh_name='actor'))
+@DistProfiler.annotate(color='blue', role='actor_compute_log_prob')
+def compute_log_prob(self, data: DataProto):
+    assert self._is_actor
+    if self._is_offload_param:
+        load_fsdp_model_to_gpu(self.actor_module_fsdp)
+    from contextlib import nullcontext
+    is_lora = data.meta_info.pop('is_lora', False)
+    adapter_ctx = self.actor.actor_module.disable_adapter() if is_lora else nullcontext()
+    data.meta_info['micro_batch_size'] = self.config.rollout.log_prob_micro_batch_size_per_gpu
+    data.meta_info['max_token_len'] = self.config.rollout.log_prob_max_token_len_per_gpu
+    data.meta_info['use_dynamic_bsz'] = self.config.rollout.log_prob_use_dynamic_bsz
+    data.meta_info['temperature'] = self.config.rollout.temperature
+    top_k = int(self.config.rollout.get('log_prob_top_k', 0))
+    data.meta_info['log_prob_top_k'] = top_k
+    data.meta_info['top_k_target_ids_key'] = 'student_top_k_ids' if top_k > 0 and 'student_top_k_ids' in data.batch.keys() else ''
+    with self.ulysses_sharding_manager:
+        with adapter_ctx:
+            output, entropys, topk_ids, topk_log_probs = self.actor.compute_log_prob(data=data, calculate_entropy=True)
+        tensors = {'old_log_probs': output, 'entropys': entropys}
+        if top_k > 0:
+            tensors['student_top_k_ids'] = topk_ids
+            tensors['student_top_k_log_probs'] = topk_log_probs
+        output = DataProto.from_dict(tensors=tensors, meta_info={'temperature': self.config.rollout.temperature, 'old_logprob_compute_provenance': {'origin': 'actor-fsdp-recompute', 'micro_batch_size_per_gpu': int(self.config.rollout.log_prob_micro_batch_size_per_gpu), 'max_token_len_per_gpu': int(self.config.rollout.log_prob_max_token_len_per_gpu), 'use_dynamic_batching': bool(self.config.rollout.log_prob_use_dynamic_bsz), 'temperature': float(self.config.rollout.temperature), 'remove_padding': bool(self.actor.use_remove_padding), 'use_fused_kernels': bool(self.actor.use_fused_kernels), 'ulysses_sequence_parallel_size': int(self.actor.ulysses_sequence_parallel_size), 'model_training': bool(self.actor.actor_module.training), 'use_cache': bool(getattr(getattr(self.actor.actor_module, 'config', None), 'use_cache', False))}})
+    output = output.to('cpu')
+    if self.world_size > 1 and fsdp_version(self.actor.actor_module) == 1:
+        self.actor.actor_module._handle.reshard(True)
+    if self._is_offload_param:
+        offload_fsdp_model_to_cpu(self.actor_module_fsdp)
+        log_gpu_memory_usage('After offload actor model during compute_log_prob', logger=logger)
+    return output
+
+@register(dispatch_mode=make_nd_compute_dataproto_dispatch_fn(mesh_name='actor'))
+@DistProfiler.annotate(color='olive', role='ref_compute_log_prob')
+def compute_ref_log_prob(self, data: DataProto):
+    from opd.training.actor import training_setting
+    collect_overlap = training_setting().get('observe_topk_overlap', False)
+    if self._is_lora:
+        if collect_overlap:
+            raise ValueError('overlap scoring requires a separate reference model')
+        data.meta_info['is_lora'] = True
+        if 'student_top_k_ids' in data.batch.keys():
+            data.meta_info['top_k_target_ids_key'] = 'student_top_k_ids'
+        data = self.compute_log_prob(data)
+        tensors = {'ref_log_prob': data.batch['old_log_probs']}
+        if 'student_top_k_log_probs' in data.batch.keys():
+            tensors['teacher_on_student_log_probs'] = data.batch['student_top_k_log_probs']
+        data = DataProto.from_dict(tensors=tensors)
+        return data
+    assert self._is_ref
+    micro_batch_size = self.config.ref.log_prob_micro_batch_size_per_gpu
+    data.meta_info['micro_batch_size'] = micro_batch_size
+    data.meta_info['temperature'] = self.config.rollout.get('teacher_temperature', 1.0)
+    data.meta_info['max_token_len'] = self.config.ref.log_prob_max_token_len_per_gpu
+    data.meta_info['use_dynamic_bsz'] = self.config.ref.log_prob_use_dynamic_bsz
+    top_k = int(self.config.rollout.get('log_prob_top_k', 0))
+    data.meta_info['log_prob_top_k'] = top_k
+    data.meta_info['top_k_target_ids_key'] = 'student_top_k_ids' if top_k > 0 and 'student_top_k_ids' in data.batch.keys() else ''
+    with self.ulysses_sharding_manager:
+        data = data.to('cpu')
+        output, _, _, teacher_on_student, *observation = self.ref_policy.compute_log_prob(
+            data=data, calculate_entropy=False, collect_overlap=collect_overlap)
+        tensors = {'ref_log_prob': output}
+        if collect_overlap:
+            tensors['topk_overlap_counts'] = observation[0]
+        if top_k > 0:
+            if teacher_on_student is None:
+                raise RuntimeError('teacher did not return log-probs on the Student Top-K ids')
+            tensors['teacher_on_student_log_probs'] = teacher_on_student
+        output = DataProto.from_dict(tensors=tensors)
+    output = output.to('cpu')
+    if self.world_size > 1:
+        if fsdp_version(self.ref_policy.actor_module) == 1:
+            self.ref_policy.actor_module._handle.reshard(True)
+        elif fsdp_version(self.ref_policy.actor_module) == 2:
+            self.ref_policy.actor_module.reshard()
+    return output
+
+
+@register(dispatch_mode=make_nd_compute_dataproto_dispatch_fn(mesh_name='actor'))
+@DistProfiler.annotate(color='green', role='base_compute_log_prob')
+def compute_base_log_prob(self, data: DataProto):
+    """Score the frozen actor base policy (e.g. pi_0) on the sampled response tokens."""
+    if not self._has_base_model:
+        raise ValueError('Base model not initialized. Please set actor_rollout_ref.model.base_model_path in config.')
+    micro_batch_size = self.config.ref.log_prob_micro_batch_size_per_gpu
+    data.meta_info['micro_batch_size'] = micro_batch_size
+    data.meta_info['temperature'] = self.config.rollout.temperature
+    data.meta_info['max_token_len'] = self.config.ref.log_prob_max_token_len_per_gpu
+    data.meta_info['use_dynamic_bsz'] = self.config.ref.log_prob_use_dynamic_bsz
+    data.meta_info['log_prob_top_k'] = 0
+    data.meta_info['top_k_target_ids_key'] = ''
+    with self.ulysses_sharding_manager:
+        data = data.to('cpu')
+        output, _, _, _ = self.base_policy.compute_log_prob(data=data, calculate_entropy=False)
+        output = DataProto.from_dict(tensors={'base_log_prob': output})
+    output = output.to('cpu')
+    if self.world_size > 1:
+        if fsdp_version(self.base_policy.actor_module) == 1:
+            self.base_policy.actor_module._handle.reshard(True)
+        elif fsdp_version(self.base_policy.actor_module) == 2:
+            self.base_policy.actor_module.reshard()
+    return output
+
+
+@register(dispatch_mode=make_nd_compute_dataproto_dispatch_fn(mesh_name='actor'))
+@DistProfiler.annotate(color='purple', role='base_ref_compute_log_prob')
+def compute_base_ref_log_prob(self, data: DataProto):
+    """Score the secondary teacher on the same sampled tokens and optional student candidates."""
+    if not self._has_base_ref_model:
+        raise ValueError('Base ref model not initialized. Please set actor_rollout_ref.ref.model.base_model_path in config.')
+    micro_batch_size = self.config.ref.log_prob_micro_batch_size_per_gpu
+    data.meta_info['micro_batch_size'] = micro_batch_size
+    data.meta_info['temperature'] = self.config.rollout.get('teacher_temperature', 1.0)
+    data.meta_info['max_token_len'] = self.config.ref.log_prob_max_token_len_per_gpu
+    data.meta_info['use_dynamic_bsz'] = self.config.ref.log_prob_use_dynamic_bsz
+    top_k = int(self.config.rollout.get('log_prob_top_k', 0))
+    data.meta_info['log_prob_top_k'] = top_k
+    data.meta_info['top_k_target_ids_key'] = 'student_top_k_ids' if top_k else ''
+    with self.ulysses_sharding_manager:
+        data = data.to('cpu')
+        output, _, _, on_student = self.base_ref_policy.compute_log_prob(data=data, calculate_entropy=False)
+        tensors = {'base_ref_log_prob': output}
+        if top_k:
+            tensors['secondary_on_student_log_probs'] = on_student
+        output = DataProto.from_dict(tensors=tensors)
+    output = output.to('cpu')
+    if self.world_size > 1:
+        if fsdp_version(self.base_ref_policy.actor_module) == 1:
+            self.base_ref_policy.actor_module._handle.reshard(True)
+        elif fsdp_version(self.base_ref_policy.actor_module) == 2:
+            self.base_ref_policy.actor_module.reshard()
+    return output

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "license": {
+    "spdx": "Apache-2.0",
+    "path": "LICENSE",
+    "upstream_path": "LICENSE",
+    "sha256": "ba92da766daca067645bd126edb60c63ff55079316bacc91d4831e61fed6d7b0",
+    "git_blob_sha1": "2921c35b9cd19403701a3cfff34431b70020a844"
+  },
+  "upstream_repository": "https://github.com/open-compass/opencompass",
+  "upstream_revision": "8522274b4e295690a2a2a31fc538716ba78423e0",
+  "files": {
+    "evaluation_main.py": "a633473bbcddf6b8a84a224dd650aa50471f6ea4a30618c3a81cd6623a90d17f",
+    "instructions.py": "82cc5727e7b0bac08cddc5b4f72f30fb44f18a9c57ce0afe3daf905d098ed4ac",
+    "instructions_registry.py": "d4eefd0d38f6bbfd10af6c609cb69a3c893a33d91f39692923a6f9c2ae21d490",
+    "instructions_util.py": "47bdd3a1b593ca4090a1815af976d54450579e713e672eb6aa3bb5bf5c1b0a33"
+  },
+  "file_provenance": {
+    "evaluation_main.py": {
+      "upstream_path": "opencompass/datasets/MultiIF/evaluation_main.py",
+      "git_blob_sha1": "9a40755b38e04c74f1314413cd8e6ec3c27ee015",
+      "modified": false
+    },
+    "instructions.py": {
+      "upstream_path": "opencompass/datasets/MultiIF/instructions.py",
+      "git_blob_sha1": "356cfa8a5be0b2cb7b6c03ac1abce3a850dd12f1",
+      "modified": false
+    },
+    "instructions_registry.py": {
+      "upstream_path": "opencompass/datasets/MultiIF/instructions_registry.py",
+      "git_blob_sha1": "48a971fdbb5eb50f61c24bb34d9cc02668651ed0",
+      "modified": false
+    },
+    "instructions_util.py": {
+      "upstream_path": "opencompass/datasets/MultiIF/instructions_util.py",
+      "git_blob_sha1": "fbccee8097ae58b726a7140c5a19d86b82d66492",
+      "modified": false
+    }
+  }
+}

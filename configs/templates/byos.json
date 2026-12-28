@@ -1,0 +1,12 @@
+{
+  "name": "my-custom-opd",
+  "profile": "math",
+  "domain": "custom",
+  "student": "/absolute/path/to/your-student-model",
+  "teacher": "/absolute/path/to/your-teacher-a",
+  "observer_teacher": "/absolute/path/to/your-teacher-b",
+  "data": "/absolute/path/to/train.parquet",
+  "objective": "sampled_token_k1",
+  "steps": 40,
+  "save_frequency": 10
+}

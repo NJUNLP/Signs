@@ -1,0 +1,10 @@
+{
+  "gopd": {
+    "url": "https://github.com/RUCBM/G-OPD.git",
+    "commit": "37371a4c31ad7947746200d234161769191f4748"
+  },
+  "opd_topk": {
+    "url": "https://github.com/thunlp/OPD.git",
+    "commit": "ac26e38d6f1572eb027597b48a9f4e01f6915ef8"
+  }
+}

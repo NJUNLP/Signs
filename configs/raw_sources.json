@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "domains": {
+    "code": {
+      "repo": "open-r1/codeforces",
+      "revision": "fbe3f6e903ee854eec2e69e9d96d0306cde59baf",
+      "configuration": "default",
+      "scope": "complete_training_split",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 16911,
+          "hub_lfs_sha256": null,
+          "hub_blob_id": "290645f39cf29d6f795342f0e0bd0efc4f65faed"
+        },
+        {
+          "path": "data/train-00000-of-00011.parquet",
+          "bytes": 289522359,
+          "hub_lfs_sha256": "898933339ad702a38a922b793275df0f3c32fc8746e95b71a57d14dd56c85bc0",
+          "hub_blob_id": "46758ebbb9fde5c53790251dad45fc14a3619004"
+        },
+        {
+          "path": "data/train-00001-of-00011.parquet",
+          "bytes": 236490756,
+          "hub_lfs_sha256": "51082ac8f61eb9282f18586c373c3c360eeba9368323eb2aa209121162f39885",
+          "hub_blob_id": "d103caa05b4c0753665fae188e5148b6e868ce2e"
+        },
+        {
+          "path": "data/train-00002-of-00011.parquet",
+          "bytes": 151609539,
+          "hub_lfs_sha256": "ffb14a8f832b5430c6d92b122d4ce44e240fa1f2808f5cffb9c11e3cb6d38a02",
+          "hub_blob_id": "6349d162d6106f46059e2767aaada5163e0e1280"
+        },
+        {
+          "path": "data/train-00003-of-00011.parquet",
+          "bytes": 67488507,
+          "hub_lfs_sha256": "cadad10f9d2c5226460578249998baf677c076a6e3b80e91850fa097dd040ef6",
+          "hub_blob_id": "32c801b4dad7ef92a674d9514455aea5a43a11f2"
+        },
+        {
+          "path": "data/train-00004-of-00011.parquet",
+          "bytes": 176416778,
+          "hub_lfs_sha256": "279d1384d6f5160a6eafd019955d009cc4d74527b8e26466338413af44450e2c",
+          "hub_blob_id": "8455b462e7f31238ff4994cda743d399c76b4d74"
+        },
+        {
+          "path": "data/train-00005-of-00011.parquet",
+          "bytes": 486411551,
+          "hub_lfs_sha256": "fd11e585063299408af6ebc747ee1b6e0529e69ba32eaabe7c18931b6a3d8763",
+          "hub_blob_id": "2c2c803b7eabcc5496d625ad660ed96a20ba4f35"
+        },
+        {
+          "path": "data/train-00006-of-00011.parquet",
+          "bytes": 403816275,
+          "hub_lfs_sha256": "56472c2a050a04899399691e1247b91ca6f9f8ac62fc633aeb1e39065832ffb7",
+          "hub_blob_id": "0c8c91fdcd01165dba38a70f9b9ca9d7cf701da9"
+        },
+        {
+          "path": "data/train-00007-of-00011.parquet",
+          "bytes": 281027001,
+          "hub_lfs_sha256": "7e2117698a2a6c20e2047d0b478a77c58f9644ba25777911fa40145afacf18b2",
+          "hub_blob_id": "3803ce8a1f0e6adeb4bba6fe3f9116bf7f1e8bba"
+        },
+        {
+          "path": "data/train-00008-of-00011.parquet",
+          "bytes": 337144355,
+          "hub_lfs_sha256": "f138b6d3ff6b7ba5de9ace08eb34146ca3ca19d68d2adbb92b239a2721ce2c4d",
+          "hub_blob_id": "2cf905027e7003aed36b14e4882d769e6d0c2692"
+        },
+        {
+          "path": "data/train-00009-of-00011.parquet",
+          "bytes": 110782908,
+          "hub_lfs_sha256": "7b0a8a962a669eeeafc769ccaf05ed5a3b29f2128489e28f8873cad265acfc17",
+          "hub_blob_id": "ef89f06a02b6c5be5eaa6b6d5d0f0682b5c4af4e"
+        },
+        {
+          "path": "data/train-00010-of-00011.parquet",
+          "bytes": 179423559,
+          "hub_lfs_sha256": "d6bb6c0510d9bc14630fe19892faf29dd8954e081f7143b032a9963bfcfb2acb",
+          "hub_blob_id": "beb572f1728152a53e13cf3ef5a035da7a46ca36"
+        }
+      ],
+      "splits": {
+        "train": [
+          "data/train-00000-of-00011.parquet",
+          "data/train-00001-of-00011.parquet",
+          "data/train-00002-of-00011.parquet",
+          "data/train-00003-of-00011.parquet",
+          "data/train-00004-of-00011.parquet",
+          "data/train-00005-of-00011.parquet",
+          "data/train-00006-of-00011.parquet",
+          "data/train-00007-of-00011.parquet",
+          "data/train-00008-of-00011.parquet",
+          "data/train-00009-of-00011.parquet",
+          "data/train-00010-of-00011.parquet"
+        ]
+      },
+      "training_files": [
+        "data/train-00000-of-00011.parquet",
+        "data/train-00001-of-00011.parquet",
+        "data/train-00002-of-00011.parquet",
+        "data/train-00003-of-00011.parquet",
+        "data/train-00004-of-00011.parquet",
+        "data/train-00005-of-00011.parquet",
+        "data/train-00006-of-00011.parquet",
+        "data/train-00007-of-00011.parquet",
+        "data/train-00008-of-00011.parquet",
+        "data/train-00009-of-00011.parquet",
+        "data/train-00010-of-00011.parquet"
+      ],
+      "inventory_sha256": "f32d46672f88212cc72b7c7660e662a6bb6f5bfd7707492d76e54b1c3a02b7a6"
+    },
+    "if": {
+      "repo": "openbmb/UltraData-SFT-2605",
+      "revision": "affda6aca75e7cff78e73f93ad08d4c3b01f097c",
+      "configuration": "IF",
+      "scope": "complete_training_split",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 11427,
+          "hub_lfs_sha256": null,
+          "hub_blob_id": "d8b1eb1cfa8c51b4394e9467ca585a545ae19dde"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-01-of-20.jsonl",
+          "bytes": 18409456,
+          "hub_lfs_sha256": "6c44f6f9da6a55d9319f37142845898c762c80d1c699b8de47038de5ff439ef7",
+          "hub_blob_id": "953fc9c6953576c44d9d047a26cd3e6b7673c24d"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-02-of-20.jsonl",
+          "bytes": 13477785,
+          "hub_lfs_sha256": "cd140f7954d5e70d67c75d1dca97b39453056c7619e5261f6430490d290a3157",
+          "hub_blob_id": "807aab083c4fdebbc61da437e491b56770d06fd0"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-03-of-20.jsonl",
+          "bytes": 13186958,
+          "hub_lfs_sha256": "8d7a22334c173af8b9b0d853ea916de0eaa9800422eb886b58a2fb79c20251ab",
+          "hub_blob_id": "4259d5a3edf20673c85bc2f4cbec204ccf831ae2"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-04-of-20.jsonl",
+          "bytes": 18836472,
+          "hub_lfs_sha256": "d213ca414a43b3bf58ecf982e4157aa3e036af9d3884bca97868e3beceed4944",
+          "hub_blob_id": "e728d30fd7bd48286eb73cd3f48d03c3e54d5226"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-05-of-20.jsonl",
+          "bytes": 13562997,
+          "hub_lfs_sha256": "296cfd17ad12bcf4dc9dad2045594b64cdf39fc42d4927c559503455de8442c4",
+          "hub_blob_id": "5f255c072e6a2bca4ae974f0b5c60a23257cceb3"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-06-of-20.jsonl",
+          "bytes": 26569692,
+          "hub_lfs_sha256": "39ed71750ba67b0f952a4c552485d9e990697b87c30a0f4712b279584692f413",
+          "hub_blob_id": "46f892208c617ebc7a5519b1e13fd7d7965c13a9"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-07-of-20.jsonl",
+          "bytes": 26383309,
+          "hub_lfs_sha256": "4ca365c8e67cdce171de04994ad0444520a000dfcc742d35ae2c1d0716d3d2ff",
+          "hub_blob_id": "bb1db21cf591731786b48ac5233a570b13677a76"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-08-of-20.jsonl",
+          "bytes": 26321017,
+          "hub_lfs_sha256": "49b9d78841663a57702e472ec47754351aa3abd2a445d28417b08b3dbb8358d0",
+          "hub_blob_id": "19b978e1267b805869281a8ea50491646f00f8ee"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-09-of-20.jsonl",
+          "bytes": 26712073,
+          "hub_lfs_sha256": "89acf39af144ee0de2fa3511adf6b22e0606f0af359f7a19accff3597b05eded",
+          "hub_blob_id": "e1a6a670289a941cc415e4a2c48ca7455c650bc6"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-10-of-20.jsonl",
+          "bytes": 26200751,
+          "hub_lfs_sha256": "ccb43e6621cd33f93fb96a7a006cdafdc92eebb1db6efa3382d2042d2e8a89c0",
+          "hub_blob_id": "a89d0cec6669cb0d8a17360d226698d6f5c2c00c"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-11-of-20.jsonl",
+          "bytes": 27110108,
+          "hub_lfs_sha256": "001f99e120807d80b667d9dab1cc52389eed756609cad9af3f85b2e304a43e7c",
+          "hub_blob_id": "9492094dd3fd5d688f521fefd9aafbe98c306f0f"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-12-of-20.jsonl",
+          "bytes": 26397458,
+          "hub_lfs_sha256": "b29db24f98376ec40ce5eec85e62910f4b6772b47432ed602a68b8f7c811d6a8",
+          "hub_blob_id": "228241fcac380ae902da3a3dc1c08e0ef1a226e8"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-13-of-20.jsonl",
+          "bytes": 26399571,
+          "hub_lfs_sha256": "cabb7830d87858bd9e94c5e2cebf009151ee5600dfc5705191bb02ce932ff670",
+          "hub_blob_id": "9b2f3339fc9aaf1f1eecdda90d3d164a0e4f8405"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-14-of-20.jsonl",
+          "bytes": 27016615,
+          "hub_lfs_sha256": "6714fba9280e3054eb53911a18127d29d744211d1fb145ecfb4854ed0602b07e",
+          "hub_blob_id": "de08e2b24bb154413de349055d3f1984772f98de"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-15-of-20.jsonl",
+          "bytes": 26866598,
+          "hub_lfs_sha256": "92dc0cc5859bf6afa1a0252ee1a3d8e3e5d56479049a5bf57fc87536b7416ba2",
+          "hub_blob_id": "5b148df7dc530fed32a68816f2c41334b93d4c50"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-16-of-20.jsonl",
+          "bytes": 26307993,
+          "hub_lfs_sha256": "8c32ca9fa1502eb0ad04dfc49b363dbceec7baa6890ea756afbba3b45996ee63",
+          "hub_blob_id": "136ef1210e1d1f2cb29d6c0e61df718005b07cf0"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-17-of-20.jsonl",
+          "bytes": 26521218,
+          "hub_lfs_sha256": "4337401ba7e94d5f70afc808d30bfac6d467a2b843fad33a5bf8396509cf0ffd",
+          "hub_blob_id": "fd58a781f2beb36529ab728aedc232b4c4b6d0c8"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-18-of-20.jsonl",
+          "bytes": 27219169,
+          "hub_lfs_sha256": "6ebd9ff6ceb6aa5af06bbe170a4d94011c0f1fb0cb1f73dbb0ffdc933ef52d17",
+          "hub_blob_id": "bfda876b8e70610610f63f21fd4308f051e4813b"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-19-of-20.jsonl",
+          "bytes": 26673381,
+          "hub_lfs_sha256": "540cf967852bf575f0897fc63680deaa4abe99092e307b55a0ffd38d7abcef20",
+          "hub_blob_id": "0e125eebfefe16e91bd76773d3fc3fa1dd4d4440"
+        },
+        {
+          "path": "data/no_think/IF/IF_no_think_part-20-of-20.jsonl",
+          "bytes": 26811106,
+          "hub_lfs_sha256": "6fddf77d32c6abdbd6802c8129ba2b14c389e1853be4968d3fb110edd92758e1",
+          "hub_blob_id": "c8e397addc0b342e68aa8adda14077f86a328113"
+        }
+      ],
+      "splits": {
+        "no_think": [
+          "data/no_think/IF/IF_no_think_part-01-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-02-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-03-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-04-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-05-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-06-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-07-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-08-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-09-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-10-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-11-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-12-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-13-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-14-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-15-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-16-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-17-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-18-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-19-of-20.jsonl",
+          "data/no_think/IF/IF_no_think_part-20-of-20.jsonl"
+        ]
+      },
+      "training_files": [
+        "data/no_think/IF/IF_no_think_part-01-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-02-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-03-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-04-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-05-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-06-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-07-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-08-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-09-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-10-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-11-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-12-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-13-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-14-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-15-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-16-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-17-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-18-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-19-of-20.jsonl",
+        "data/no_think/IF/IF_no_think_part-20-of-20.jsonl"
+      ],
+      "inventory_sha256": "d7cddf5af86fef1e43549b3c2198024c4017178df71b3dba212f44568bb7b3b5"
+    },
+    "tool": {
+      "repo": "Salesforce/xlam-function-calling-60k",
+      "revision": "26d14ebfe18b1f7b524bd39b404b50af5dc97866",
+      "configuration": "dataset",
+      "scope": "complete_training_split",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 10702,
+          "hub_lfs_sha256": null,
+          "hub_blob_id": "5056bc036ecf9c5d01a07a5ea72f6675e7a37ce8"
+        },
+        {
+          "path": "xlam_function_calling_60k.json",
+          "bytes": 96116570,
+          "hub_lfs_sha256": "4ef5c6f0dc552f2231f93f5853a9ef431e9e806d7aa514d0f6b615606ce576c6",
+          "hub_blob_id": "e3a0920447577124a6ab69f6be93b64178782ecb"
+        }
+      ],
+      "splits": {
+        "train": [
+          "xlam_function_calling_60k.json"
+        ]
+      },
+      "training_files": [
+        "xlam_function_calling_60k.json"
+      ],
+      "inventory_sha256": "15f5d69912c4e3254248fe3be4fb2d6a1802e95b43df5c311651d85b7a23f37f"
+    }
+  }
+}

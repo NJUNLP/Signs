@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "defaults": {
+    "objective": "sampled_token_k1",
+    "seed": 42,
+    "intervention_seed": 1001,
+    "lr": 1e-06,
+    "teacher_temperature": 1.0,
+    "compile": true,
+    "student": "reasoning_student",
+    "teacher": "math_teacher"
+  },
+  "profiles": {
+    "math": {
+      "domain": "math",
+      "batch": 64,
+      "rollout_n": 4,
+      "mini_batch": 16,
+      "prompt_tokens": 1024,
+      "response_tokens": 7168,
+      "steps": 200,
+      "save_frequency": 5,
+      "dynamic_batch": true,
+      "actor_token_budget": 8192,
+      "rollout_token_budget": 32768,
+      "logprob_micro_batch": 4,
+      "gpu_memory_utilization": 0.7
+    },
+    "cross": {
+      "batch": 64,
+      "rollout_n": 1,
+      "mini_batch": 64,
+      "prompt_tokens": 4096,
+      "response_tokens": 7168,
+      "steps": 300,
+      "save_frequency": 20,
+      "dynamic_batch": true,
+      "actor_token_budget": null,
+      "rollout_token_budget": null,
+      "logprob_micro_batch": 1,
+      "gpu_memory_utilization": 0.6
+    }
+  },
+  "experiments": {
+    "math-justrl": {
+      "profile": "math"
+    },
+    "math-7b": {
+      "profile": "math",
+      "teacher": "strong_teacher",
+      "reference_teacher": "math_teacher"
+    },
+    "math-7b-rl400": {
+      "profile": "math",
+      "student": "math_teacher_step400",
+      "teacher": "strong_teacher",
+      "reference_teacher": "math_teacher_step400",
+      "base_policy": "reasoning_student"
+    },
+    "math-7b-rl1000": {
+      "profile": "math",
+      "student": "math_teacher_step1000",
+      "teacher": "strong_teacher",
+      "reference_teacher": "math_teacher_step1000",
+      "base_policy": "reasoning_student"
+    },
+    "math-7b-rl1200": {
+      "profile": "math",
+      "student": "math_teacher_step1200",
+      "teacher": "strong_teacher",
+      "reference_teacher": "math_teacher_step1200",
+      "base_policy": "reasoning_student"
+    },
+    "math-7b-rl1400": {
+      "profile": "math",
+      "student": "math_teacher_step1400",
+      "teacher": "strong_teacher",
+      "reference_teacher": "math_teacher_step1400",
+      "base_policy": "reasoning_student"
+    },
+    "math-7b-rl1600": {
+      "profile": "math",
+      "student": "math_teacher_step1600",
+      "teacher": "strong_teacher",
+      "reference_teacher": "math_teacher_step1600",
+      "base_policy": "reasoning_student"
+    },
+    "math-7b-rl1800": {
+      "profile": "math",
+      "student": "math_teacher_step1800",
+      "teacher": "strong_teacher",
+      "reference_teacher": "math_teacher_step1800",
+      "base_policy": "reasoning_student"
+    },
+    "math-7b-rl2000": {
+      "profile": "math",
+      "student": "math_teacher_step2000",
+      "teacher": "strong_teacher",
+      "reference_teacher": "math_teacher_step2000",
+      "base_policy": "reasoning_student"
+    },
+    "math-7b-rl3000": {
+      "profile": "math",
+      "student": "math_teacher_step3000",
+      "teacher": "strong_teacher",
+      "reference_teacher": "math_teacher_step3000",
+      "base_policy": "reasoning_student"
+    },
+    "math-7b-rl4200": {
+      "profile": "math",
+      "student": "math_teacher_step4200",
+      "teacher": "strong_teacher",
+      "reference_teacher": "math_teacher_step4200",
+      "base_policy": "reasoning_student"
+    },
+    "code-default": {
+      "profile": "cross",
+      "domain": "code",
+      "teacher": "code_teacher"
+    },
+    "code-strong": {
+      "profile": "cross",
+      "domain": "code",
+      "teacher": "strong_teacher",
+      "reference_teacher": "code_teacher"
+    },
+    "if-default": {
+      "profile": "cross",
+      "domain": "if",
+      "teacher": "if_teacher"
+    },
+    "if-strong": {
+      "profile": "cross",
+      "domain": "if",
+      "teacher": "strong_teacher",
+      "reference_teacher": "if_teacher"
+    },
+    "tool-default": {
+      "profile": "cross",
+      "domain": "tool",
+      "teacher": "tool_teacher",
+      "student": "tool_student",
+      "response_tokens": 2048
+    },
+    "tool-strong": {
+      "profile": "cross",
+      "domain": "tool",
+      "teacher": "tool_strong_teacher",
+      "reference_teacher": "tool_teacher",
+      "student": "tool_student",
+      "response_tokens": 2048
+    },
+    "math-sign-swap": {
+      "profile": "math",
+      "mini_batch": 64
+    },
+    "if-olmo2-1b": {
+      "profile": "cross",
+      "domain": "if",
+      "student": "olmo2_student",
+      "teacher": "olmo2_1b_teacher",
+      "prompt_tokens": 2048,
+      "response_tokens": 2047,
+      "rollout_context_tokens": 4096
+    },
+    "if-olmo2-7b": {
+      "profile": "cross",
+      "domain": "if",
+      "student": "olmo2_student",
+      "teacher": "olmo2_7b_teacher",
+      "reference_teacher": "olmo2_1b_teacher",
+      "prompt_tokens": 2048,
+      "response_tokens": 2047,
+      "rollout_context_tokens": 4096
+    },
+    "if-olmo2-13b": {
+      "profile": "cross",
+      "domain": "if",
+      "student": "olmo2_student",
+      "teacher": "olmo2_13b_teacher",
+      "reference_teacher": "olmo2_1b_teacher",
+      "prompt_tokens": 2048,
+      "response_tokens": 2047,
+      "rollout_context_tokens": 4096
+    },
+    "math-deepcoder-top64": {
+      "profile": "math",
+      "objective": "student_topk64",
+      "student": "strong_teacher",
+      "teacher": "deepcoder_teacher",
+      "observe_topk_overlap": true,
+      "save_frequency": 20,
+      "actor_model_dtype": "fp32",
+      "rollout_context_tokens": 8192,
+      "rollout_token_budget": 8192,
+      "gpu_memory_utilization": 0.45
+    }
+  }
+}

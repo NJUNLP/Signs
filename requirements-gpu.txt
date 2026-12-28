@@ -1,0 +1,4 @@
+# Install only when constructing a fresh compatible CUDA image.
+torch==2.7.0
+vllm==0.9.0
+flash-attn==2.7.4.post1

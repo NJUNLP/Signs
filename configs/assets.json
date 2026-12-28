@@ -1,0 +1,234 @@
+{
+  "schema_version": 2,
+  "models": {
+    "reasoning_student": {
+      "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+      "directory": "DeepSeek-R1-Distill-Qwen-1.5B"
+    },
+    "code_teacher": {
+      "repo": "hamishivi/Nemotron-Research-Reasoning-Qwen-1.5B-v2-RLVE",
+      "revision": "0ba3ce6a5868b2e69431cf0e3bb8e947419acdc1",
+      "directory": "Nemotron-Research-Reasoning-Qwen-1.5B-v2-RLVE"
+    },
+    "if_teacher": {
+      "repo": "Thinking-Space/UltraData-IF-1.5B",
+      "revision": "be67d8ba9be0b9f405da4481f7dab1045a0256e1",
+      "directory": "UltraData-IF-1.5B"
+    },
+    "tool_student": {
+      "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "directory": "Qwen2.5-Coder-1.5B-Instruct"
+    },
+    "tool_teacher": {
+      "repo": "MadeAgents/Hammer2.1-1.5b",
+      "revision": "62c20f5e1bfa567e9cb37fffe72428bfbf98270e",
+      "directory": "Hammer2.1-1.5b"
+    },
+    "math_teacher": {
+      "repo": "hbx/JustRL-DeepSeek-1.5B",
+      "revision": "0637e4096c789c67f9eecbe8355e0bdeddede1c2",
+      "directory": "JustRL-DeepSeek-1.5B"
+    },
+    "math_teacher_step200": {
+      "repo": "hbx/JustRL-DeepSeek-1.5B",
+      "revision": "c883932be6c301208945b886b81570c776bfd9ea",
+      "directory": "JustRL-DeepSeek-1.5B-step200"
+    },
+    "math_teacher_step400": {
+      "repo": "hbx/JustRL-DeepSeek-1.5B",
+      "revision": "0290f757796772b6f315d6c7c600e580d493a584",
+      "directory": "JustRL-DeepSeek-1.5B-step400"
+    },
+    "math_teacher_step1000": {
+      "repo": "hbx/JustRL-DeepSeek-1.5B",
+      "revision": "62ff83e9bbae5b7f31b9075cbce4007497594f3c",
+      "directory": "JustRL-DeepSeek-1.5B-step1000"
+    },
+    "math_teacher_step1200": {
+      "repo": "hbx/JustRL-DeepSeek-1.5B",
+      "revision": "8ddea179f1167c7b29e920f71ee10dad0f88ca73",
+      "directory": "JustRL-DeepSeek-1.5B-step1200"
+    },
+    "math_teacher_step1400": {
+      "repo": "hbx/JustRL-DeepSeek-1.5B",
+      "revision": "5063f5555d49810f20b8fda0bb37ce985a47f4bc",
+      "directory": "JustRL-DeepSeek-1.5B-step1400"
+    },
+    "math_teacher_step1600": {
+      "repo": "hbx/JustRL-DeepSeek-1.5B",
+      "revision": "c7dfa97412174e3cc006c931e13b9e397b822c47",
+      "directory": "JustRL-DeepSeek-1.5B-step1600"
+    },
+    "math_teacher_step1800": {
+      "repo": "hbx/JustRL-DeepSeek-1.5B",
+      "revision": "b4ca421da5d5f959860ff5cb444a91d0aa5d436a",
+      "directory": "JustRL-DeepSeek-1.5B-step1800"
+    },
+    "math_teacher_step2000": {
+      "repo": "hbx/JustRL-DeepSeek-1.5B",
+      "revision": "27ffdf217f2bcfb0ba2c18388431cc057afe439b",
+      "directory": "JustRL-DeepSeek-1.5B-step2000"
+    },
+    "math_teacher_step3000": {
+      "repo": "hbx/JustRL-DeepSeek-1.5B",
+      "revision": "a02d163874eee4d6484e2207b1d562231bf34ed2",
+      "directory": "JustRL-DeepSeek-1.5B-step3000"
+    },
+    "math_teacher_step4200": {
+      "repo": "hbx/JustRL-DeepSeek-1.5B",
+      "revision": "3b1c5d2617ea1032c2048e6158559dd6f46b5d86",
+      "directory": "JustRL-DeepSeek-1.5B-step4200"
+    },
+    "strong_teacher": {
+      "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+      "directory": "DeepSeek-R1-Distill-Qwen-7B"
+    },
+    "tool_strong_teacher": {
+      "repo": "MadeAgents/Hammer2.1-7b",
+      "revision": "c5692ee193b806c1aadeaf68c4aec3de503fac30",
+      "directory": "Hammer2.1-7b"
+    },
+    "deepcoder_teacher": {
+      "repo": "agentica-org/DeepCoder-14B-Preview",
+      "revision": "cfa11a3b8e32163123776df78ab1e95adf0ca58d",
+      "directory": "DeepCoder-14B-Preview"
+    },
+    "olmo2_student": {
+      "repo": "allenai/OLMo-2-0425-1B-SFT",
+      "revision": "0d85a3d037876ce6ac7d4311d994400fc66ac27f",
+      "directory": "OLMo-2-0425-1B-SFT"
+    },
+    "olmo2_1b_teacher": {
+      "repo": "allenai/OLMo-2-0425-1B-Instruct",
+      "revision": "48d788eca847d4d7548f375ad03d3c9312f6139e",
+      "directory": "OLMo-2-0425-1B-Instruct"
+    },
+    "olmo2_7b_teacher": {
+      "repo": "allenai/OLMo-2-1124-7B-Instruct",
+      "revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+      "directory": "OLMo-2-1124-7B-Instruct"
+    },
+    "olmo2_13b_teacher": {
+      "repo": "allenai/OLMo-2-1124-13B-Instruct",
+      "revision": "3a5c85baefbb1896a54d56fe2e76c0395627ddf4",
+      "directory": "OLMo-2-1124-13B-Instruct"
+    }
+  },
+  "training": {
+    "math": {
+      "student": "reasoning_student",
+      "teacher": "math_teacher",
+      "repo": "thunlp/OPD",
+      "revision": "4532fd35ccfdde82adc918b265e4c964534e83d1",
+      "file": "datasets/dapo-math-17k-processed.parquet",
+      "url": "https://raw.githubusercontent.com/thunlp/OPD/4532fd35ccfdde82adc918b265e4c964534e83d1/datasets/dapo-math-17k-processed.parquet",
+      "sha256": "500bd8c45eca355b98f9ba6f3213194a72bd42c73c5e9569c6fbbb1b51bd0b39",
+      "expected_rows": 17917,
+      "gated": false,
+      "subset_identity": "Frozen 17,917-row processed DAPO-Math-17K parquet."
+    },
+    "code": {
+      "student": "reasoning_student",
+      "teacher": "code_teacher",
+      "repo": "open-r1/codeforces",
+      "revision": "fbe3f6e903ee854eec2e69e9d96d0306cde59baf",
+      "config": "default",
+      "split": "train",
+      "gated": false,
+      "subset_identity": "Derived source-order Codeforces training prompts; no editorial, hidden tests or reference solutions enter the prompt."
+    },
+    "if": {
+      "student": "reasoning_student",
+      "teacher": "if_teacher",
+      "repo": "openbmb/UltraData-SFT-2605",
+      "revision": "affda6aca75e7cff78e73f93ad08d4c3b01f097c",
+      "config": "IF",
+      "split": "no_think",
+      "gated": true,
+      "subset_identity": "Deterministic source-order IF/no_think prompts (first user turn and preceding system messages, excluding Multi-IF evaluation prompts)."
+    },
+    "tool": {
+      "student": "tool_student",
+      "teacher": "tool_teacher",
+      "repo": "Salesforce/xlam-function-calling-60k",
+      "revision": "26d14ebfe18b1f7b524bd39b404b50af5dc97866",
+      "config": "dataset",
+      "split": "train",
+      "gated": true,
+      "subset_identity": "Deterministic source-order xLAM prompts with system-prompt JSON-list tool schemas."
+    }
+  },
+  "evaluation": {
+    "math": {
+      "aime24": {
+        "file": "datasets/test_data/AIME24/test.json",
+        "url": "https://raw.githubusercontent.com/thunlp/OPD/4532fd35ccfdde82adc918b265e4c964534e83d1/datasets/test_data/AIME24/test.json",
+        "sha256": "f52c531f6919731115b491d056be701e760e115d4b1cd5b57f48de2251a85d66",
+        "expected_rows": 30
+      },
+      "aime25": {
+        "file": "datasets/test_data/AIME25/test.json",
+        "url": "https://raw.githubusercontent.com/thunlp/OPD/4532fd35ccfdde82adc918b265e4c964534e83d1/datasets/test_data/AIME25/test.json",
+        "sha256": "ad3c0c8341eedc8f3b7d4048a66ded19aca59403f373fb69aa153e95c719682b",
+        "expected_rows": 30
+      },
+      "amc23": {
+        "file": "AMC23/test.parquet",
+        "url": "https://raw.githubusercontent.com/thunlp/JustRL/cf444e9920b599c865ee6742c88dc162dcabcec2/data/AMC23/test.parquet",
+        "sha256": "01191828e1fe738a2d19c3379213a6e5c92b425e1f86d67323e7b8613efa5678",
+        "expected_rows": 40
+      }
+    },
+    "code": {
+      "repo": "livecodebench/code_generation_lite",
+      "revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+      "files": [
+        "test6.jsonl"
+      ],
+      "sha256": {
+        "test6.jsonl": "bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5"
+      }
+    },
+    "if": {
+      "repo": "facebook/Multi-IF",
+      "revision": "0ab97ce0b45c7f57772e8ba2ac1616f4b00bd3aa",
+      "files": [
+        "multiIF_20241018.csv"
+      ],
+      "sha256": {
+        "multiIF_20241018.csv": "6c588af031fe67b17c535b9ba0ccc14a1b9d77b4faf88c294f83aaa5a3000018"
+      }
+    },
+    "tool": {
+      "repo": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+      "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+      "files": [
+        "BFCL_v3_simple.json",
+        "possible_answer/BFCL_v3_simple.json",
+        "BFCL_v3_multiple.json",
+        "possible_answer/BFCL_v3_multiple.json",
+        "BFCL_v3_parallel.json",
+        "possible_answer/BFCL_v3_parallel.json",
+        "BFCL_v3_parallel_multiple.json",
+        "possible_answer/BFCL_v3_parallel_multiple.json",
+        "BFCL_v3_live_simple.json",
+        "possible_answer/BFCL_v3_live_simple.json"
+      ],
+      "sha256": {
+        "BFCL_v3_simple.json": "fbc37b2ad252bf9af985582e0e07b456173fe627d957491472ea9cef5fb83158",
+        "possible_answer/BFCL_v3_simple.json": "2911a2bc00df82c4f999ffa64fedb0164cb88e96212ffa5972087eb91fd496ee",
+        "BFCL_v3_multiple.json": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+        "possible_answer/BFCL_v3_multiple.json": "244e00ce9395df948bcafc7bee64e8f9c87ef70887587d83cae45b13699f3047",
+        "BFCL_v3_parallel.json": "fad375d68295776efb63e5aa331dd884f8635e7bb50e05908113c74f14281c3c",
+        "possible_answer/BFCL_v3_parallel.json": "3af54bf04e5b7640b03a9b6a82440f52474feb24b398f94435fd2b155c7727de",
+        "BFCL_v3_parallel_multiple.json": "8863ea8433239f55c5f016154cf0830853c89f693c6ea270396a2fa121960579",
+        "possible_answer/BFCL_v3_parallel_multiple.json": "df4d2c16238c1465dc04697c273cf3ab4a450075fcd274e3dc86ad5bf0049b75",
+        "BFCL_v3_live_simple.json": "b398743e6c0dfd2a87cee97a3bc1b9b90b81edc228c3153a820a93b51186fc00",
+        "possible_answer/BFCL_v3_live_simple.json": "4a1988780cdd8a723967587614cb84a9f53aa5d6fd37f83c78a0dd7acc2f3d15"
+      }
+    }
+  }
+}
