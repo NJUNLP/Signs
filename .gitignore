@@ -1,0 +1,30 @@
+# Local videos and poster frames
+/assets/videos/
+
+# Local build artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Source and alternate figures outside the published page
+/assets/figures/pfig01-teaser-dark.svg
+/assets/figures/pfig01-teaser.svg
+/assets/figures/pfig02-intro-map-dark.svg
+/assets/figures/pfig02-intro-map.svg
+/assets/figures/pfig09-ablations-dark.svg
+/assets/figures/pfig09-ablations.svg
+/assets/figures/pfig10-param-alignment-dark.svg
+/assets/figures/pfig10-param-alignment.svg
+/assets/figures/pfig11-same-top1-opposite-signs-dark.svg
+/assets/figures/pfig11-same-top1-opposite-signs.svg
+/assets/figures/pfig12-positive-negative-opd-dark.svg
+/assets/figures/pfig12-positive-negative-opd.svg
+/assets/figures/pfig17-qwen3-dark.svg
+/assets/figures/pfig17-qwen3.svg
+/assets/figures/pfig31-token-types-dark.svg
+/assets/figures/pfig31-token-types.svg
+/assets/figures/pfig32-teacher-temperature-dark.svg
+/assets/figures/pfig32-teacher-temperature.svg
+
+# Local figure generation scripts
+/scripts/
