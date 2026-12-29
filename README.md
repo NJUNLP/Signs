@@ -1,16 +1,17 @@
 <div align="center">
   <h1>A Few Advantage Signs Can Make or Break<br>On-Policy Distillation</h1>
   <p>
-    Yanquan Chen<sup>1*</sup>, Kangzhi Zhang<sup>1*</sup>, Bingxiang He<sup>2*</sup>, Yufei Chen<sup>1</sup>, Mingyu Pei<sup>1</sup>, Zhangtai Wu<sup>1</sup>,<br>
-    Ran He<sup>1</sup>, Jinrui Jiang<sup>1</sup>, Xuanwang Zhang<sup>1</sup>, Weihao Chen<sup>1</sup>, Zhen Wu<sup>1&dagger;</sup>, Xinyu Dai<sup>1</sup>
+    Yanquan Chen<sup>1,2*</sup>, Kangzhi Zhang<sup>1,2*</sup>, Bingxiang He<sup>3*</sup>, Yufei Chen<sup>1,2</sup>, Mingyu Pei<sup>1,2</sup>, Zhangtai Wu<sup>1,2</sup>,<br>
+    Ran He<sup>1,2</sup>, Jinrui Jiang<sup>1,2</sup>, Xuanwang Zhang<sup>1,2</sup>, Weihao Chen<sup>1,2</sup>, Zhen Wu<sup>1,2&dagger;</sup>, Xinyu Dai<sup>1,2</sup>
   </p>
   <p>
-    <sup>1</sup>Nanjing University &nbsp;&middot;&nbsp; <sup>2</sup>Tsinghua University<br>
+    <sup>1</sup>National Key Laboratory for Novel Software Technology, Nanjing University, China<br>
+    <sup>2</sup>School of Artificial Intelligence, Nanjing University, China &nbsp;&middot;&nbsp; <sup>3</sup>Tsinghua University<br>
     <sub><sup>*</sup>Equal Contribution &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding Author (<a href="mailto:wuz@nju.edu.cn">wuz@nju.edu.cn</a>)</sub>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/arXiv-Coming%20Soon-A42C25?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="arXiv Coming Soon">&nbsp;&nbsp;
-    <img src="https://img.shields.io/badge/Project%20Page-Coming%20Soon-2563EB?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Project Page Coming Soon">&nbsp;&nbsp;
+    <a href="https://arxiv.org/abs/2612.44503"><img src="https://img.shields.io/badge/arXiv-2612.44503-A42C25?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="arXiv 2612.44503"></a>&nbsp;&nbsp;
+    <a href="https://njunlp.github.io/Signs/"><img src="https://img.shields.io/badge/Project%20Page-Signs-2563EB?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Project Page"></a>&nbsp;&nbsp;
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-4B5563?style=for-the-badge" alt="Apache 2.0 License"></a>
   </p>
 </div>
@@ -27,7 +28,7 @@
 
 ## News
 
-Coming Soon
+- **2026-12** Our preprint is now available on arXiv: [2612.44503](https://arxiv.org/abs/2612.44503).
 
 ## Overview
 
@@ -242,7 +243,20 @@ For correspondence, contact [Zhen Wu](mailto:wuz@nju.edu.cn).
 
 ## Citation
 
-Coming Soon
+```bibtex
+@misc{chen2026advantagesignsmakebreak,
+  title         = {A Few Advantage Signs Can Make or Break On-Policy Distillation},
+  author        = {Yanquan Chen and Kangzhi Zhang and Bingxiang He and
+                   Yufei Chen and Mingyu Pei and Zhangtai Wu and
+                   Ran He and Jinrui Jiang and Xuanwang Zhang and
+                   Weihao Chen and Zhen Wu and Xinyu Dai},
+  year          = {2026},
+  eprint        = {2612.44503},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.44503}
+}
+```
 
 ## Acknowledgements and license
 
