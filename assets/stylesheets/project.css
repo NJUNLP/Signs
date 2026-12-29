@@ -420,6 +420,9 @@ main :is(h2,h3)[data-number]::before { font-variant-numeric: lining-nums; }
     display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; row-gap: 4px; margin: 9px 0 0;
 }
 .affils, .affils .notes { justify-content: center; }
+.affils.institutions { color: var(--ink-2); text-align: center; text-wrap: balance; }
+.institutions > span:first-child { flex-basis: 100%; }
+.institutions sup { margin-right: 0.2em; line-height: 0; }
 .affils .notes {
     color: var(--muted); display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
 }
