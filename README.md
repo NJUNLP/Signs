@@ -11,7 +11,7 @@
   </p>
   <p>
     <a href="https://arxiv.org/abs/2612.44503"><img src="https://img.shields.io/badge/arXiv-2612.44503-A42C25?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="arXiv 2612.44503"></a>&nbsp;&nbsp;
-    <a href="https://njunlp.github.io/Signs/"><img src="https://img.shields.io/badge/Project%20Page-Signs-2563EB?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Project Page"></a>&nbsp;&nbsp;
+    <a href="https://njunlp.github.io/Signs-OPD/"><img src="https://img.shields.io/badge/Project%20Page-Signs--OPD-2563EB?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Project Page"></a>&nbsp;&nbsp;
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-4B5563?style=for-the-badge" alt="Apache 2.0 License"></a>
   </p>
 </div>
